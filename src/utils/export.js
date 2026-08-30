@@ -14,14 +14,11 @@ export const exportJSON = (shapes) => {
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-
   link.href = url;
   link.download = "drawing.json";
-
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-
   URL.revokeObjectURL(url);
 };
 
@@ -32,36 +29,23 @@ export const exportPNG = (canvas) => {
 
   const exportCanvas =
     document.createElement("canvas");
-
   exportCanvas.width = canvas.width;
   exportCanvas.height = canvas.height;
-
   const context =
     exportCanvas.getContext("2d");
-
   context.fillStyle = "#ffffff";
 
   context.fillRect(
-    0,
-    0,
-    exportCanvas.width,
-    exportCanvas.height
+    0,0,exportCanvas.width,exportCanvas.height
   );
 
   context.drawImage(
-    canvas,
-    0,
-    0
+    canvas,0,0
   );
 
-  const link =
-    document.createElement("a");
-
+  const link =document.createElement("a");
   link.download = "drawing.png";
-
-  link.href =
-    exportCanvas.toDataURL("image/png");
-
+  link.href =exportCanvas.toDataURL("image/png");
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

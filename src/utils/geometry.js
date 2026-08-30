@@ -3,26 +3,17 @@ export const distance = (x1, y1, x2, y2) => {
 };
 
 export const normalizeRectangle = (
-  x1,
-  y1,
-  x2,
-  y2
+  x1,y1,x2,y2
 ) => {
   return {
-    x: Math.min(x1, x2),
-    y: Math.min(y1, y2),
-    width: Math.abs(x2 - x1),
-    height: Math.abs(y2 - y1)
+    x: Math.min(x1, x2),y: Math.min(y1, y2),width: Math.abs(x2 - x1),height: Math.abs(y2 - y1)
   };
 };
 
 export const getShapeDimension = (shape) => {
   if (shape.type === "line") {
     const length = distance(
-      shape.x1,
-      shape.y1,
-      shape.x2,
-      shape.y2
+      shape.x1,shape.y1,shape.x2,shape.y2
     );
 
     return {
@@ -52,30 +43,19 @@ export const getShapeDimension = (shape) => {
 };
 
 export const isPointOnShape = (
-  point,
-  shape,
-  tolerance = 10
+  point,shape,tolerance = 10
 ) => {
   if (shape.type === "line") {
     const lineLength = distance(
-      shape.x1,
-      shape.y1,
-      shape.x2,
-      shape.y2
+      shape.x1,shape.y1,shape.x2,shape.y2
     );
 
     const startDistance = distance(
-      shape.x1,
-      shape.y1,
-      point.x,
-      point.y
+      shape.x1,shape.y1,point.x,point.y
     );
 
     const endDistance = distance(
-      shape.x2,
-      shape.y2,
-      point.x,
-      point.y
+      shape.x2,shape.y2,point.x,point.y
     );
 
     return (
@@ -106,10 +86,7 @@ export const isPointOnShape = (
 
   if (shape.type === "circle") {
     const centerDistance = distance(
-      shape.cx,
-      shape.cy,
-      point.x,
-      point.y
+      shape.cx,shape.cy,point.x,point.y
     );
 
     return (
@@ -160,9 +137,6 @@ export const getShapeBounds = (shape) => {
   }
 
   return {
-    x: 0,
-    y: 0,
-    width: 0,
-    height: 0
+    x: 0,y: 0,width: 0,height: 0
   };
 };

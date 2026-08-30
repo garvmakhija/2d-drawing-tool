@@ -7,28 +7,18 @@ import {
 import { renderCanvas } from "../utils/canvasRenderer";
 
 function Canvas({
-  canvasRef,
-  tool,
-  setTool,
-  shapes,
-  setShapes,
-  updateShapes,
-  selectedId,
-  setSelectedId
+  canvasRef,tool,setTool,shapes,setShapes,updateShapes,selectedId,setSelectedId
 }) {
   const containerRef = useRef(null);
-
   const [canvasSize, setCanvasSize] = useState({
     width: 1000,
     height: 600
   });
-
-  const [drawing, setDrawing] = useState(false);
-  const [startPoint, setStartPoint] = useState(null);
-  const [preview, setPreview] = useState(null);
-
-  const [dragging, setDragging] = useState(false);
-  const [dragOffset, setDragOffset] = useState(null);
+  const [drawing, setDrawing] = useState(false);//Not Active
+  const [startPoint, setStartPoint] = useState(null);//Not defined
+  const [preview, setPreview] = useState(null);//Not defined
+  const [dragging, setDragging] = useState(false);//Not Active
+  const [dragOffset, setDragOffset] = useState(null);//Not defined
 
   useEffect(() => {
     const container = containerRef.current;
@@ -36,16 +26,14 @@ function Canvas({
     if (!container) {
       return;
     }
-
+    // Dynamic Sizing
     const resizeCanvas = () => {
       setCanvasSize({
         width: container.clientWidth,
         height: container.clientHeight
       });
     };
-
     resizeCanvas();
-
     const observer = new ResizeObserver(
       resizeCanvas
     );
@@ -54,16 +42,14 @@ function Canvas({
 
     return () => observer.disconnect();
   }, []);
-
+  //Canvas Redraw
   useEffect(() => {
     const canvas = canvasRef.current;
 
     if (!canvas) {
       return;
     }
-
     const context = canvas.getContext("2d");
-
     renderCanvas({
       context,
       width: canvasSize.width,
@@ -124,24 +110,17 @@ function Canvas({
       );
     };
   }, [
-    selectedId,
-    shapes,
-    updateShapes,
-    setSelectedId,
-    setTool
+    selectedId,shapes,updateShapes,setSelectedId,setTool
   ]);
 
   const getPointerPosition = (event) => {
     const rect =
-      canvasRef.current.getBoundingClientRect();
-
+      canvasRef.current.getBoundingClientRect();//Canvas Coordinates
     return {
       x:
-        event.clientX -
-        rect.left,
+        event.clientX -rect.left,
       y:
-        event.clientY -
-        rect.top
+        event.clientY -rect.top
     };
   };
 
@@ -151,50 +130,36 @@ function Canvas({
   ) => {
     if (tool === "line") {
       return {
-        id: crypto.randomUUID(),
-        type: "line",
-        x1: start.x,
-        y1: start.y,
-        x2: current.x,
-        y2: current.y
+        id: crypto.randomUUID(),type: "line",x1: start.x,y1: start.y,x2: current.x,y2: current.y
       };
     }
 
     if (tool === "rectangle") {
       return {
-        id: crypto.randomUUID(),
-        type: "rectangle",
+        id: crypto.randomUUID(),type: "rectangle",
         ...normalizeRectangle(
-          start.x,
-          start.y,
-          current.x,
-          current.y
+          start.x,start.y,current.x,current.y
         )
       };
     }
 
     if (tool === "circle") {
       return {
-        id: crypto.randomUUID(),
-        type: "circle",
-        cx: start.x,
-        cy: start.y,
+        id: crypto.randomUUID(),type: "circle",cx: start.x,cy: start.y,
         r: distance(
-          start.x,
+          start.x,//Starting Point Center 
           start.y,
           current.x,
           current.y
         )
       };
     }
-
     return null;
   };
-
+  //Shape Selection
   const findShapeAtPoint = (point) => {
     for (
-      let index =
-        shapes.length - 1;
+      let index =shapes.length - 1;
       index >= 0;
       index--
     ) {
@@ -210,161 +175,110 @@ function Canvas({
         return shape;
       }
     }
-
     return null;
   };
-
+  //Calculate Drag Offset
   const calculateDragOffset = (
     point,
     shape
   ) => {
     if (shape.type === "line") {
       return {
-        x:
-          point.x -
-          shape.x1,
-        y:
-          point.y -
-          shape.y1
+        x:point.x -shape.x1,
+        y:point.y -shape.y1
       };
     }
 
-    if (
-      shape.type ===
-      "rectangle"
+    if (shape.type ==="rectangle"
     ) {
       return {
-        x:
-          point.x -
-          shape.x,
-        y:
-          point.y -
-          shape.y
+        x:point.x -shape.x,
+        y:point.y -shape.y
       };
     }
 
-    if (
-      shape.type ===
-      "circle"
+    if (shape.type ==="circle"
     ) {
       return {
-        x:
-          point.x -
-          shape.cx,
-        y:
-          point.y -
-          shape.cy
+        x:point.x -shape.cx,
+        y:point.y -shape.cy
       };
     }
-
     return null;
   };
-
+  //Move Shape
   const moveShape = (point) => {
-    if (
-      !selectedId ||
-      !dragOffset
-    ) {
-      return;
+    if (!selectedId ||!dragOffset
+    ) {return;
     }
 
     setShapes(
       (currentShapes) =>
         currentShapes.map(
           (shape) => {
-            if (
-              shape.id !==
-              selectedId
-            ) {
-              return shape;
+            if (shape.id !==selectedId
+            ) {return shape;
             }
 
-            if (
-              shape.type ===
-              "line"
+            if (shape.type ==="line"
             ) {
-              const newX1 =
-                point.x -
-                dragOffset.x;
-
-              const newY1 =
-                point.y -
-                dragOffset.y;
-
-              const dx =
-                newX1 -
-                shape.x1;
-
-              const dy =
-                newY1 -
-                shape.y1;
+              const newX1 =point.x -dragOffset.x;
+              const newY1 =point.y -dragOffset.y;
+              const dx =newX1 -shape.x1;
+              const dy =newY1 -shape.y1;
 
               return {
                 ...shape,
                 x1:
-                  shape.x1 +
-                  dx,
+                  shape.x1 +dx,
                 y1:
-                  shape.y1 +
-                  dy,
+                  shape.y1 +dy,
                 x2:
-                  shape.x2 +
-                  dx,
+                  shape.x2 +dx,
                 y2:
-                  shape.y2 +
-                  dy
+                  shape.y2 +dy
               };
             }
 
             if (
-              shape.type ===
-              "rectangle"
+              shape.type ==="rectangle"
             ) {
               return {
                 ...shape,
                 x:
-                  point.x -
-                  dragOffset.x,
+                  point.x -dragOffset.x,
                 y:
-                  point.y -
-                  dragOffset.y
+                  point.y -dragOffset.y
               };
             }
 
             if (
-              shape.type ===
-              "circle"
+              shape.type ==="circle"
             ) {
               return {
                 ...shape,
                 cx:
-                  point.x -
-                  dragOffset.x,
+                  point.x -dragOffset.x,
                 cy:
-                  point.y -
-                  dragOffset.y
+                  point.y -dragOffset.y
               };
             }
-
             return shape;
           }
         )
     );
   };
-
+  //Pointer Down
   const handlePointerDown = (
     event
   ) => {
-    const point =
-      getPointerPosition(event);
-
+    const point =getPointerPosition(event);
     canvasRef.current.setPointerCapture(
       event.pointerId
     );
 
     if (tool === "select") {
-      const shape =
-        findShapeAtPoint(point);
+      const shape =findShapeAtPoint(point);
 
       if (!shape) {
         setSelectedId(null);
@@ -372,10 +286,8 @@ function Canvas({
         setDragOffset(null);
         return;
       }
-
       setSelectedId(shape.id);
       setDragging(true);
-
       setDragOffset(
         calculateDragOffset(
           point,
@@ -388,9 +300,7 @@ function Canvas({
 
     if (
       ![
-        "line",
-        "rectangle",
-        "circle"
+        "line","rectangle","circle"
       ].includes(tool)
     ) {
       return;
@@ -399,7 +309,6 @@ function Canvas({
     setSelectedId(null);
     setDrawing(true);
     setStartPoint(point);
-
     setPreview(
       createShape(
         point,
@@ -407,13 +316,11 @@ function Canvas({
       )
     );
   };
-
+  //Pointer Move
   const handlePointerMove = (
     event
   ) => {
-    const point =
-      getPointerPosition(event);
-
+    const point =getPointerPosition(event);
     if (
       drawing &&
       startPoint
@@ -435,7 +342,7 @@ function Canvas({
       moveShape(point);
     }
   };
-
+  //Valid Shape 
   const isValidShape = (
     shape
   ) => {
@@ -446,31 +353,25 @@ function Canvas({
     if (shape.type === "line") {
       return (
         distance(
-          shape.x1,
-          shape.y1,
-          shape.x2,
-          shape.y2
+          shape.x1,shape.y1,shape.x2,shape.y2
         ) > 2
       );
     }
 
     if (
-      shape.type ===
-      "rectangle"
+      shape.type ==="rectangle"
     ) {
       return (
-        shape.width > 2 &&
-        shape.height > 2
+        shape.width > 2 && shape.height > 2
       );
     }
-
     if (shape.type === "circle") {
       return shape.r > 2;
     }
 
     return false;
   };
-
+  //Pointer Up
   const handlePointerUp = (
     event
   ) => {
@@ -500,17 +401,14 @@ function Canvas({
         preview.id
       );
     }
-
     setDrawing(false);
     setStartPoint(null);
     setPreview(null);
-
     if (dragging) {
       setDragging(false);
       setDragOffset(null);
     }
   };
-
   const cursor =
     tool === "select"
       ? "default"
@@ -539,5 +437,4 @@ function Canvas({
     </div>
   );
 }
-
 export default Canvas;

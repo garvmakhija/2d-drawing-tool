@@ -1,5 +1,4 @@
 import { exportJSON } from "../utils/export";
-
 function Toolbar({
   tool,
   setTool,
@@ -40,22 +39,19 @@ function Toolbar({
       <div className="action-buttons">
         <button
           onClick={onUndo}
-          disabled={!canUndo}
-        >
+          disabled={!canUndo}>
           Undo
         </button>
 
         <button
           onClick={onRedo}
-          disabled={!canRedo}
-        >
+          disabled={!canRedo}>
           Redo
         </button>
 
         <button
           onClick={onClear}
-          disabled={shapes.length === 0}
-        >
+          disabled={shapes.length === 0}>
           Clear
         </button>
       </div>
@@ -64,14 +60,12 @@ function Toolbar({
         <button
           onClick={() =>
             exportJSON(shapes)
-          }
-        >
+          }>
           Export JSON
         </button>
 
         <button
-          onClick={onExportPNG}
-        >
+          onClick={onExportPNG}>
           Export PNG
         </button>
       </div>

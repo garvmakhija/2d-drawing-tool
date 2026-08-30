@@ -29,8 +29,7 @@ function App() {
       return;
     }
 
-    const previousShapes =
-      history[history.length - 1];
+    const previousShapes =history[history.length - 1];
 
     setHistory((currentHistory) =>
       currentHistory.slice(0, -1)
@@ -49,9 +48,7 @@ function App() {
     if (future.length === 0) {
       return;
     }
-
     const nextShapes = future[0];
-
     setFuture((currentFuture) =>
       currentFuture.slice(1)
     );
@@ -69,7 +66,6 @@ function App() {
     if (shapes.length === 0) {
       return;
     }
-
     updateShapes([]);
     setSelectedId(null);
   };
@@ -84,7 +80,6 @@ function App() {
         <h1>2D Drawing Tool</h1>
         <p>Draw and measure shapes</p>
       </header>
-
       <Toolbar
         tool={tool}
         setTool={setTool}
