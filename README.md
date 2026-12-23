@@ -1,4 +1,36 @@
+<div align="center">
+
+<img width="100%" alt="2D Drawing Tool" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:0891B2&height=170&section=header&text=2D%20Drawing%20Tool&fontSize=32&fontColor=FFFFFF&fontAlignY=40"/>
+
 # 2D Drawing Tool
+
+**Interactive browser-based geometry editor**
+
+![React](https://img.shields.io/badge/React-0E7490?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-0E7490?style=flat-square) ![Canvas](https://img.shields.io/badge/Canvas-0E7490?style=flat-square) ![Vite](https://img.shields.io/badge/Vite-0E7490?style=flat-square)
+
+[Developer profile](https://github.com/garvmakhija) · [Source code](https://github.com/garvmakhija/2d-drawing-tool)
+
+</div>
+
+## At a glance
+
+Interactive browser-based geometry editor. Built with React, JavaScript, Canvas, Vite.
+
+## System workflow
+
+```text
+Pointer input
+    ↓
+geometry and hit testing
+    ↓
+application state
+    ↓
+canvas rendering
+    ↓
+PNG / JSON export
+```
+
+## Project documentation
 
 A simple browser-based 2D drawing application built using React and HTML Canvas API.
 
@@ -83,6 +115,22 @@ Install:
 
 Check the installation:
 
-IN bash
+```bash
 node -v
 npm -v
+```
+
+```bash
+git clone https://github.com/garvmakhija/2d-drawing-tool.git
+cd 2d-drawing-tool
+npm install
+npm run dev
+```
+
+---
+
+<div align="center">
+
+**Garv Makhija** · [Explore more projects](https://github.com/garvmakhija)
+
+</div>
